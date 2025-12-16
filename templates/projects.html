@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* CSS Khusus untuk Projects Page */
         body { 
             background-color: #f4f7f9; 
             font-family: 'Poppins', sans-serif;
@@ -75,10 +74,10 @@
             background-color: rgba(0, 0, 0, 0.1);
         }
 
-        /* Warna spesifik untuk setiap kartu */
         .card-tugas1 { background-color: #4CAF50; } 
         .card-tugas2 { background-color: #FF9800; } 
         .card-tugas3 { background-color: #2196F3; } 
+        .card-tugas4 { background-color: #9C27B0; }
 
         .card-body {
             padding: 25px;
@@ -136,6 +135,16 @@
                 <div class="card-body">
                     <h3>Algoritma Genetika (TSP)</h3>
                     <p>Menemukan rute terpendek antar kota dengan operator genetik khusus untuk masalah urutan.</p>
+                </div>
+            </a>
+
+            <a href="{{ url_for('index') }}?tab=tugas4" class="project-card">
+                <div class="card-header-icon card-tugas4">
+                    <p>Project 4: ANFIS</p>
+                </div>
+                <div class="card-body">
+                    <h3>Adaptive Neuro-Fuzzy Inference System</h3>
+                    <p>Sebuah metode gabungan kecerdasan buatan untuk meniru cara kerja otak manusia dalam belajar dan mengambil keputusan.</p>
                 </div>
             </a>
         </div>

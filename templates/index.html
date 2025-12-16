@@ -9,11 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* Kelas CSS untuk menyembunyikan navigasi tab */
         .nav-tabs-hidden {
             display: none !important;
         }
-        /* Style untuk tombol kembali di header */
         .back-to-projects-container {
             padding: 10px 0;
             max-width: 900px;
@@ -48,6 +46,7 @@
             <button class="tab-button active" data-tab="tugas1" id="tugas1-tab">Tugas 1</button>
             <button class="tab-button" data-tab="tugas2" id="tugas2-tab">Tugas 2</button>
             <button class="tab-button" data-tab="tugas3" id="tugas3-tab">Tugas 3</button>
+            <button class="tab-button" data-tab="tugas4" id="tugas4-tab">Tugas 4</button>
         </div>
 
         <div id="tab-content-container">
@@ -100,12 +99,12 @@
 
                     <div class="ga-output-display">
                         <div id="ga-results" class="card">
-                            <h3>📊 Hasil Eksperimen</h3>
+                            <h3>📊 Hasil Eksperimen Knapsack</h3>
                             <p class="text-muted" id="initial-message">Masukkan parameter dan klik 'Jalankan' untuk melihat hasil output.</p>
                             <div id="output-area"></div>
                         </div>
                         
-                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika</h3>
+                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika (Knapsack)</h3>
                         <div id="source-code-area">
                             <pre class="code-block text-muted">Memuat kode sumber...</pre>
                         </div>
@@ -113,7 +112,7 @@
                 </div>
             </div>
             <div class="main-content tab-pane" data-tab-content="tugas3">
-                <h2 class="section-title">Tugas 3 — Algoritma Genetika untuk TSP (Traveling Salesman Problem)</h2>
+                <h2 class="section-title">Tugas 3 — Algoritma Genetika TSP (Traveling Salesman Problem)</h2>
                 
                 <div class="ga-interface">
                     <div class="ga-parameters card">
@@ -158,13 +157,106 @@
                             <div id="tsp-output-area"></div>
                         </div>
                         
-                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika TSP</h3>
+                        <h3 class="mt-4 code-title">Source Code Algoritma Genetika (TSP)</h3>
                         <div id="tsp-source-code-area">
                             <pre class="code-block text-muted">Memuat kode sumber TSP...</pre>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <div class="main-content tab-pane" data-tab-content="tugas4">
+    <h2 class="section-title">Tugas 4 — Adaptive Neuro-Fuzzy Inference System (ANFIS)</h2>
+    
+    <div class="ga-interface">
+        <div class="ga-parameters card">
+            <h3>⚙️ Parameter Input ANFIS</h3>
+            
+            <form id="anfis-form">
+                
+                <h4>1. Parameter Pelatihan (Simulasi Adaptif)</h4>
+                <div class="input-group">
+                    <label for="anfis_epochs">Jumlah Epochs:</label>
+                    <input type="number" id="anfis_epochs" name="epochs" value="30" min="1" required>
+                    <small>Jumlah iterasi yang akan dijalankan pada JST.</small>
+                </div>
+                
+                <div class="input-group">
+                    <label for="anfis_tolerance">Toleransi Konvergen:</label>
+                    <input type="number" id="anfis_tolerance" name="tolerance" value="0.001" step="0.0001" min="0" max="1" required>
+                    <small>Target Error (misalnya MSE) untuk menghentikan.</small>
+                </div>
+
+                <hr>
+                
+                <h4>2. Parameter Fungsi Keanggotaan (MF)</h4>
+                
+                <div class="input-group">
+                    <label for="param_a">Lebar Kurva 'a' (gdbell):</label>
+                    <input type="number" id="param_a" name="a" value="2.0" step="any" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="param_b">Kemiringan 'b' (gdbell):</label>
+                    <input type="number" id="param_b" name="b" value="4.0" step="any" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="param_c">Pusat Kurva 'c' (gdbell):</label>
+                    <input type="number" id="param_c" name="c" value="5.0" step="any" required>
+                </div>
+
+                <hr>
+
+                <h4>3. Input Data Prediksi (Inferensi)</h4>
+                
+                <div class="input-group">
+                    <label for="input_x">Input Variabel X:</label>
+                    <input type="number" id="input_x" name="x" value="3" step="any" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="input_y">Input Variabel Y:</label>
+                    <input type="number" id="input_y" name="y" value="4" step="any" required>
+                </div>
+                
+                <button type="submit" id="run-anfis-button" class="btn-run">🚀 Latih & Prediksi ANFIS</button>
+            </form>
+        </div>
+
+        <div class="ga-output-display">
+    <div id="anfis-results" class="card">
+        <h3>📊 Hasil Eksperimen ANFIS</h3> 
+        
+        <p class="text-muted" id="anfis-initial-message">
+            Masukkan parameter dan klik 'Latih & Prediksi ANFIS' untuk melihat hasil output.
+        </p>
+        <div id="anfis-results-area" style="display: none;">
+            <h4 id="anfis-param-title">Parameter yang Digunakan:</h4>
+            <ul class="params-list" id="anfis-parameter-list">
+                <li id="param-anfis-epochs">Epochs (Pelatihan): <strong>N/A</strong></li>
+                <li id="param-anfis-tolerance">Toleransi Error (Epsilon): <strong>N/A</strong></li>
+                <li id="param-anfis-a">MF Parameter A (Lebar): <strong>N/A</strong></li>
+                <li id="param-anfis-b">MF Parameter B (Kemiringan): <strong>N/A</strong></li>
+                <li id="param-anfis-c">MF Parameter C (Pusat): <strong>N/A</strong></li>
+                <li id="param-anfis-x">Input X (Prediksi): <strong>N/A</strong></li>
+                <li id="param-anfis-y">Input Y (Prediksi): <strong>N/A</strong></li>
+            </ul>
+            
+            <h4 class="mt-4 code-title">Log Proses Pelatihan dan Inferensi</h4>
+            <pre id="anfis-output" class="code-block text-muted">Output proses akan muncul di sini...</pre>
+        </div>
+        
+    </div>
+    
+    <h3 class="mt-4 code-title">Source Code ANFIS</h3>
+    <div id="anfis-source-code-area">
+        <pre id="anfis-code-block" class="code-block text-muted">Memuat kode sumber ANFIS...</pre>
+    </div>
+</div>
+
+    </div>
+</div>
             </div>
     </div>
 
@@ -174,7 +266,6 @@
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
     <script>
-        // Logika DOMContentLoaded digabungkan di sini
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const initialTab = urlParams.get('tab');
@@ -182,17 +273,11 @@
             const backButtonContainer = document.getElementById('back-button-container');
             const targetButton = document.querySelector(`.tab-button[data-tab="${initialTab}"]`);
             
-            // 1. Logika Pembuka Tab (Fungsionalitas)
             if (initialTab && targetButton) {
-                 // Memastikan tab yang benar diklik untuk memuat konten dan mengaktifkan pane
                 targetButton.click(); 
-
-                // 2. Logika Penyembunyian Navigasi (Desain Proyek Tunggal)
                 navTabs.classList.add('nav-tabs-hidden'); 
                 backButtonContainer.style.display = 'block';
             } else {
-                // Jika tidak ada parameter tab (akses langsung ke /app), muat Tugas 1 default
-                // Ini memastikan Tugas 1 default tetap bekerja jika /app diakses langsung
                 document.querySelector('.tab-button[data-tab="tugas1"]').click();
             }
         });

@@ -1,18 +1,16 @@
 from flask import Flask, render_template, jsonify, request
 import os
 import textwrap
-# Pastikan kedua file ini ada di direktori yang sama
 from genetic_output import run_genetic_algorithm, SOURCE_CODE_GENETIKA
 from tsp_ga import run_tsp_ga, SOURCE_CODE_TSP 
+from anfis_logic import run_anfis_logic, SOURCE_CODE_ANFIS 
 
-# --- Setup Global ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_FOLDER = os.path.join(BASE_DIR, 'static')
 TEMPLATE_FOLDER = os.path.join(BASE_DIR, 'templates')
 
 app = Flask(__name__, static_folder=STATIC_FOLDER, template_folder=TEMPLATE_FOLDER)
 
-# --- Data Statis Tugas 1 ---
 ALGORITMA_DATA = {
     "fuzzy": {
         "judul": "Algoritma Fuzzy Logic",
@@ -34,16 +32,12 @@ ALGORITMA_DATA = {
     }
 }
 
-
-# --- Rute Web Utama ---
 @app.route('/')
 def projects():
-    # Menampilkan halaman kartu proyek (Modern Landing Page)
     return render_template('projects.html')
 
 @app.route('/app')
 def index():
-    # Menampilkan halaman aplikasi interaktif (Hanya menampilkan satu tugas yang dipilih)
     return render_template('index.html')
 
 @app.route('/api/materi/<algoritma_name>')
@@ -53,7 +47,6 @@ def get_materi(algoritma_name):
         return jsonify(data)
     return jsonify({"error": "Algoritma tidak ditemukan"}), 404
 
-# --- Rute Tugas 2 (Knapsack) ---
 @app.route('/api/get_ga_source')
 def get_ga_source():
     return jsonify({"source_code": SOURCE_CODE_GENETIKA})
@@ -76,7 +69,6 @@ def run_ga_with_params():
     output = run_genetic_algorithm(pop_size, generations, crossover_rate, mutation_rate, random_seed)
     return jsonify({"output": output, "parameters": data})
 
-# --- Rute Tugas 3 (TSP) ---
 @app.route('/api/get_tsp_source')
 def get_tsp_source():
     return jsonify({"source_code": SOURCE_CODE_TSP})
@@ -98,13 +90,53 @@ def run_tsp_ga_with_params():
     except ValueError as e:
         return jsonify({"error": f"Input tidak valid: {e}"}), 400
 
-    # Panggil algoritma TSP
     output = run_tsp_ga(pop_size, generations, tournament_k, pc, pm, elite_size, random_seed)
     
     if "File data tidak ditemukan" in output or "Gagal memproses data Excel" in output:
           return jsonify({"error": output}), 400
           
     return jsonify({"output": output, "parameters": data})
+
+@app.route('/api/get_anfis_source')
+def get_anfis_source():
+    """Mengirim kode sumber ANFIS ke frontend."""
+    return jsonify({"source_code": SOURCE_CODE_ANFIS})
+
+@app.route('/api/run_anfis', methods=['POST'])
+def run_anfis():
+    """Menerima 7 parameter input, menjalankan logika ANFIS, dan mengembalikan output log."""
+    data = request.get_json()
+    
+    try:
+        epochs = int(data.get('epochs', 30))
+        tolerance = float(data.get('tolerance', 0.001))
+        
+        a = float(data.get('a', 2.0))
+        b = float(data.get('b', 4.0))
+        c = float(data.get('c', 5.0))
+        
+        input_x = float(data.get('x', 3.0))
+        input_y = float(data.get('y', 4.0))
+        
+        if epochs <= 0 or tolerance <= 0 or a <= 0:
+            raise ValueError("Epochs, Toleransi, dan parameter 'a' harus positif.")
+            
+    except ValueError as e:
+        return jsonify({"error": f"Input tidak valid: {e}"}), 400
+    except Exception as e:
+        return jsonify({"error": f"Kesalahan parsing data: {e}"}), 400
+        
+    params_dict = {
+        "epochs": epochs, "tolerance": tolerance, "a": a, "b": b, "c": c, "x": input_x, "y": input_y
+    }
+
+    try:
+        output_log = run_anfis_logic(epochs, tolerance, a, b, c, input_x, input_y)
+        
+        return jsonify({"output": output_log, "parameters": params_dict})
+
+    except Exception as e:
+        return jsonify({"error": f"Kesalahan saat menjalankan logika ANFIS: {e}"}), 500
 
 if __name__ == '__main__':
     print("="*50)
